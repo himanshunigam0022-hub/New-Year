@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2026 ✨</title>
+
+<style>
+:root{
+  --bg1:#1a1a40;
+  --bg2:#0b0b1f;
+  --accent:#ff9eb5;
+}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Comic Sans MS', cursive;
+  background:radial-gradient(circle,var(--bg1),var(--bg2));
+}
+.card{
+  background:#fff;
+  color:#222;
+  border-radius:28px;
+  padding:26px;
+  width:92%;
+  max-width:440px;
+  text-align:center;
+  box-shadow:0 25px 55px rgba(0,0,0,.45);
+  animation:fade .4s ease;
+}
+.hidden{display:none}
+@keyframes fade{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+.cat{
+  font-size:85px;
+  animation:bounce 1.4s infinite;
+}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+button{
+  margin:6px;
+  padding:12px 22px;
+  border:none;
+  border-radius:24px;
+  font-size:16px;
+  background:var(--accent);
+  cursor:pointer;
+}
+input{
+  padding:10px;
+  border-radius:14px;
+  border:1px solid #ccc;
+}
+.type{white-space:pre-line}
+.star{font-size:30px;cursor:pointer;margin:6px;}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="s1">
+  <div class="cat">🐱</div>
+  <p>Tap to open ✨</p>
+  <button onclick="go(1,2)">Open</button>
+</div>
+
+<div class="card hidden" id="s2">
+  <div class="cat">🐱</div>
+  <p>Your name?</p>
+  <input id="nameInput" placeholder="Type here">
+  <br><br>
+  <button onclick="checkName()">Continue</button>
+</div>
+
+<!-- Krishna intro -->
+<div class="card hidden" id="sK">
+  <div class="cat">😺✨</div>
+  <p id="kSpeech"></p>
+  <button id="kBtn" onclick="startGame()">Click here ⬇️</button>
+</div>
+
+<!-- Game -->
+<div class="card hidden" id="sGame">
+  <div class="cat">🎮🐱</div>
+  <p>Tap stars to reach 10 ⭐</p>
+  <div id="stars"></div>
+</div>
+
+<!-- Final -->
+<div class="card hidden" id="sFinal">
+  <p style="opacity:.6">💌 From Himanshu / Ishu</p>
+  <div class="cat">🎆🐱🎆</div>
+  <h2>Happy New Year 2026 ✨</h2>
+  <p id="finalText" class="type"></p>
+  <button onclick="goHome()">🏠 Home</button>
+</div>
+
+<script>
+let user="", role="", score=0;
+
+function go(a,b){
+  document.getElementById("s"+a).classList.add("hidden");
+  document.getElementById("s"+b).classList.remove("hidden");
+}
+
+function checkName(){
+  user=nameInput.value.trim();
+  let low=user.toLowerCase();
+  if(!user) return alert("Enter name");
+
+  if(low==="krishna"||low==="kissuuu"){
+    role="krishna";
+    go(2,"K");
+    krishnaIntro();
+    return;
+  }
+
+  if(low==="ajay"){
+    role="ajay";
+    go(2,"Game");
+    startGame();
+    return;
+  }
+
+  if(low==="dipti"){
+    role="dipti";
+    go(2,"Game");
+    startGame();
+    return;
+  }
+
+  go(2,"Final");
+  typeWriter(`As 2025 ends,
+${user}, remember this:
+
+You did your best 🌱
+May 2026 be kind to you ✨`,35);
+}
+
+/* KRISHNA INTRO */
+function krishnaIntro(){
+  const lines=[
+    "So you are Krishna… 👀",
+    "Wait… where is my magnifying glass 🔍",
+    "Hmm… closer…",
+    "Damn, cuter than I expected 😳",
+    "Come, follow me ✨"
+  ];
+  let i=0;
+  kBtn.style.display="none";
+
+  function next(){
+    if(i>=lines.length){
+      kBtn.style.display="inline-block";
+      return;
+    }
+    typeTemp(lines[i++],next,80);
+  }
+  next();
+}
+
+function typeTemp(text,cb,speed){
+  kSpeech.innerHTML="";
+  let i=0;
+  let t=setInterval(()=>{
+    kSpeech.innerHTML+=text.charAt(i++);
+    if(i>=text.length){clearInterval(t); setTimeout(cb,700);}
+  },speed);
+}
+
+/* GAME */
+function startGame(){
+  go("K","Game");
+  stars.innerHTML="";
+  score=0;
+  for(let i=0;i<5;i++){
+    let s=document.createElement("span");
+    s.className="star";
+    s.innerHTML="⭐";
+    s.onclick=()=>{
+      s.style.opacity=.3;
+      score+=2;
+      if(score>=10) showFinal();
+    };
+    stars.appendChild(s);
+  }
+}
+
+function showFinal(){
+  go("Game","Final");
+
+  if(role==="krishna"){
+    typeWriter(
+`Some moments are brighter without even trying.
+${user}, may 2026 bring joy, laughter & magic ✨
+
+Just know, you make ordinary moments feel a bit brighter and fun 🌸
+Thank you for being amazing.
+I may not be special for you, but agar tumhe kabhi bhi mujhe zarurat ho,
+tum mujhse kuch bhi share kar sakti ho, main quietly sununga 😌
+
+Happy New Year Krishna Madam / Krishna Mommy 🫠🌚`,45);
+  }
+
+  if(role==="ajay"){
+    typeWriter(
+`Happy New Year Papa ❤️
+
+Aap hamesha strong bane rahe,
+bina bole sabka support kiya.
+
+2026 aapke liye
+health, sukoon aur khushiyaan laaye ✨
+Thank you Papa 🙏`,45);
+  }
+
+  if(role==="dipti"){
+    typeWriter(
+`Happy New Year Mummy ❤️
+
+Aapka pyaar aur care
+ghar ko ghar banata hai.
+
+2026 aapke liye
+health, shanti aur muskaan laaye ✨
+Love you Mummy 🌸`,45);
+  }
+}
+
+function typeWriter(text,speed){
+  finalText.innerHTML="";
+  let i=0;
+  let t=setInterval(()=>{
+    finalText.innerHTML+=text.charAt(i++);
+    if(i>=text.length) clearInterval(t);
+  },speed);
+}
+
+/* ✅ ONLY CHANGE IS HERE */
+function goHome(){
+  if(role==="krishna"){
+    alert("Going without giving me reward 🥺\nOk go you don't like me anyway 😿");
+  }
+  go("Final",1);
+  nameInput.value="";
+}
+</script>
+
+</body>
+</html>
+
+
