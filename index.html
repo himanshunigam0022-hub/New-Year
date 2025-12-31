@@ -240,17 +240,25 @@ function typeWriter(text,speed){
   },speed);
 }
 
-/* ✅ ONLY CHANGE IS HERE */
+/* ✅ FIXED GO HOME */
 function goHome(){
-  if(role==="krishna"){
+  // Only Krishna sees the special alert
+  if(role === "krishna"){
     alert("Going without giving me reward 🥺\nOk go you don't like me anyway 😿");
   }
+
+  // Go back to the first screen
   go("Final",1);
-  nameInput.value="";
+
+  // Reset everything for the next session
+  nameInput.value = "";
+  role = "";
+  score = 0;
 }
 </script>
 
 </body>
 </html>
+
 
 
